@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let dresses = [];
     let isEditing = false;
     let editingId = null;
-    const API_URL = 'http://localhost:3000/api/dresses';
+    const API_URL = '/api/dresses';
 
     // --- DOM Elements ---
     const dressForm = document.getElementById('dressForm');

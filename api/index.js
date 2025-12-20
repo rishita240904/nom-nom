@@ -1,10 +1,10 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const Dress = require('./models/Dress');
+const Dress = require('../models/Dress');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
@@ -19,6 +19,11 @@ mongoose.connect('mongodb+srv://prabhakarrishita_db_user:6Ep2xtieJNTnEfkO@cluste
     .catch(err => console.error('❌ MongoDB Connection Error:', err));
 
 // Routes
+
+// Main API route for testing
+app.get('/', (req, res) => {
+    res.send('Gullu Web API is running');
+});
 
 // GET: Fetch all dresses
 app.get('/api/dresses', async (req, res) => {
@@ -72,7 +77,12 @@ app.delete('/api/dresses/:id', async (req, res) => {
     }
 });
 
-// Start Server
-app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
-});
+// Export the Express API
+module.exports = app;
+
+// Only run the server if this file is the main entry point (local development)
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`🚀 Server running on http://localhost:${PORT}`);
+    });
+}
