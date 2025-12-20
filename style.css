@@ -1,0 +1,422 @@
+:root {
+    --primary-color: #d4a373;
+    /* Elegant Gold/Tan */
+    --secondary-color: #ccd5ae;
+    --bg-color: #ffffff;
+    --text-dark: #2c3e50;
+    --text-light: #7f8c8d;
+    --white: #ffffff;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --glass-border: 1px solid #eaeaea;
+    --radius: 8px;
+    /* Professional, less curvy */
+    --font-heading: 'Cinzel', serif;
+    /* Latin/Classic */
+    --font-body: 'Lato', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.header-content h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.header-content p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+.container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 3rem;
+    align-items: start;
+    flex-grow: 1;
+    overflow: hidden;
+    height: 100%;
+}
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        display: block; /* Stack vertically */
+        overflow-y: visible; /* Let page scroll naturally */
+        height: auto;
+    }
+    
+    body {
+        overflow-y: auto; /* Enable scroll on mobile body */
+        height: auto;
+        display: block;
+    }
+
+    header {
+        padding: 1rem 0.5rem;
+    }
+
+    .header-content h1 {
+        font-size: 2rem;
+    }
+
+    /* Fixed height sections become auto on mobile */
+    .add-dress-section {
+        height: auto;
+        margin-bottom: 2rem;
+        overflow: visible;
+    }
+
+    .add-dress-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .collection-section {
+        height: auto;
+        padding-bottom: 1rem;
+        overflow: visible;
+    }
+
+    .section-header {
+        position: static; /* Unstick on mobile if needed, or keep sticky */
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+        background: transparent;
+        backdrop-filter: none;
+    }
+
+    #searchBar {
+        width: 100%; /* Full width search on mobile */
+    }
+
+    .dress-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* Smaller cards on mobile */
+        gap: 1rem;
+    }
+
+    .card-img-container {
+        height: 200px; /* Smaller images */
+    }
+}
+
+/* Professional Card Style */
+.glass-card {
+    background: var(--white);
+    border: var(--glass-border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+/* Form Section */
+.add-dress-section {
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.add-dress-section::-webkit-scrollbar {
+    display: none;
+}
+
+.add-dress-section h2 {
+    font-family: var(--font-heading);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: #1a1a1a;
+    text-align: center;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 4px;
+    /* More professional */
+    border: 1px solid #ccc;
+    background: #fff;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: border 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(212, 163, 115, 0.1);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    background: #1a1a1a;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.btn-primary:hover {
+    background: #333;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Collection Section */
+.collection-section {
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 5px;
+    padding-bottom: 2rem;
+    scrollbar-width: none;
+    margin-left: 20px;
+}
+
+.collection-section::-webkit-scrollbar {
+    display: none;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 10;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: #1a1a1a;
+}
+
+#searchBar {
+    padding: 0.6rem 1rem;
+    border-radius: 30px;
+    border: 1px solid #ccc;
+    width: 250px;
+    font-size: 0.9rem;
+}
+
+.dress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2.5rem;
+    /* More breathing room */
+}
+
+/* Dress Card */
+.dress-card {
+    background: white;
+    border-radius: 0;
+    /* Boxy/Professional */
+    box-shadow: none;
+    border: 1px solid #eee;
+    transition: box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.dress-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.card-img-container {
+    width: 100%;
+    aspect-ratio: 3/4;
+    /* Consistent vertical rectangle */
+    overflow: hidden;
+    position: relative;
+    background: #f9f9f9;
+}
+
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.dress-card:hover .card-img-container img {
+    transform: scale(1.03);
+}
+
+.card-content {
+    padding: 1.5rem;
+    text-align: center;
+    /* Center align for elegance */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-brand {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #1a1a1a;
+}
+
+.card-details {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: auto;
+}
+
+.btn-icon {
+    flex: 1;
+    padding: 0.6rem;
+    border: 1px solid #eee;
+    background: white;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    color: #333;
+}
+
+.btn-icon:hover {
+    background: #1a1a1a;
+    color: white;
+    border-color: #1a1a1a;
+}
+
+.btn-delete:hover {
+    background: #e74c3c;
+    border-color: #e74c3c;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #1a1a1a;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    animation: slideIn 0.3s ease;
+    z-index: 1000;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

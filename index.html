@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gullu's Dress Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>My Wardrobe</h1>
+            <p>Curated Collection of Elegance</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="add-dress-section">
+            <div class="glass-card form-container">
+                <h2>Add New Piece</h2>
+                <form id="dressForm">
+                    <input type="hidden" id="dressId">
+                    <div class="form-group">
+                        <label for="dressName">Name</label>
+                        <input type="text" id="dressName" placeholder="e.g. Summer Floral Maxi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dressBrand">Brand</label>
+                        <input type="text" id="dressBrand" placeholder="e.g. Zara" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dressSize">Size</label>
+                            <select id="dressSize" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dressColor">Color</label>
+                            <input type="text" id="dressColor" placeholder="e.g. Red" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dressImage">Image URL</label>
+                        <input type="url" id="dressImage" placeholder="https://example.com/image.jpg" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="submitBtn">Add to Collection</button>
+                    <button type="button" class="btn-secondary hidden" id="cancelBtn">Cancel Edit</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="collection-section">
+            <div class="section-header">
+                <h2>My Collection</h2>
+                <div class="controls">
+                    <input type="text" id="searchBar" placeholder="Search collection...">
+                </div>
+            </div>
+            <div id="dressGrid" class="dress-grid">
+                <!-- Dress cards will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden">Action Successful</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
