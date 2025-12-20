@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const path = require('path');
 const Dress = require('../models/Dress');
 
 const app = express();
@@ -9,6 +10,8 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+// Serve static files from the root directory
+app.use(express.static(path.join(__dirname, '../')));
 
 // Database Connection
 mongoose.connect('mongodb+srv://prabhakarrishita_db_user:6Ep2xtieJNTnEfkO@cluster0.0v4mw3q.mongodb.net/wardrobe', {
@@ -19,11 +22,6 @@ mongoose.connect('mongodb+srv://prabhakarrishita_db_user:6Ep2xtieJNTnEfkO@cluste
     .catch(err => console.error('❌ MongoDB Connection Error:', err));
 
 // Routes
-
-// Main API route for testing
-app.get('/', (req, res) => {
-    res.send('Gullu Web API is running');
-});
 
 // GET: Fetch all dresses
 app.get('/api/dresses', async (req, res) => {
