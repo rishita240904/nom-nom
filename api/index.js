@@ -117,5 +117,8 @@ if (require.main === module) {
         app.listen(PORT, () => {
             console.log(`🚀 Server running on http://localhost:${PORT}`);
         });
+    }).catch(err => {
+        console.error('❌ Failed to connect to MongoDB in local development:', err);
+        process.exit(1);
     });
 }
